@@ -296,7 +296,14 @@ export default function OrdersListPage() {
                   </td>
 
                   <td className="p-4 border-r border-neutral-200">
-                    <p className="font-black uppercase text-black">{o.shippingAddress.fullName}</p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <p className="font-black uppercase text-black">{o.shippingAddress.fullName}</p>
+                      {!o.userId && (
+                        <span className="px-1.5 py-0.5 text-[8px] font-black uppercase bg-neutral-100 border border-neutral-300 text-neutral-600">
+                          Guest
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[10px] text-neutral-400">
                       {o.shippingAddress.phone} / {o.shippingAddress.city}
                     </p>
